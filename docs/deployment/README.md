@@ -15,7 +15,7 @@ The old static site, legacy branch contents, and repository mirrors are not depl
 Both deployment jobs run the same locked build contract:
 
 1. Require `package.json` and `pnpm-lock.yaml`.
-2. Use Node.js `24.22.0` and install pnpm `11.22.0`.
+2. Use Node.js `26.13.1` and install pnpm `12.23.0`.
 3. Run `pnpm install --frozen-lockfile --config.allowBuilds.esbuild=true`; this explicitly permits only Astro's esbuild dependency to run its build step.
 4. Run `pnpm run build`, `pnpm run check`, `pnpm test`, `pnpm run audit`, and `pnpm audit --prod`.
 5. Require `dist/index.html` and `dist/assets/`.
@@ -36,7 +36,7 @@ To promote a reviewed source revision to the demo branch, update `demo` with the
 
 ## Public GitHub Pages deployment
 
-Publishing is owned by GitLab CI ([`.gitlab-ci.yml`](../../.gitlab-ci.yml)). `site:gates` runs on merge requests and on pushes to `main` and `release/live`: it builds the Astro site with Node.js 24.22.0, runs the release quality gates, and validates and seals the artifact contract. Only `site:publish` on `release/live` then commits the sealed output to GitLab `gh-pages` (fast-forward, never forced, token passed through `GIT_ASKPASS`); `main` stops after validation. The GitLab push mirror (fast-forward only, `keep_divergent_refs=false`) carries `gh-pages` to GitHub. Promote `main` by merging it into `release/live` once the owner approves.
+Publishing is owned by GitLab CI ([`.gitlab-ci.yml`](../../.gitlab-ci.yml)). `site:gates` runs on merge requests and on pushes to `main` and `release/live`: it builds the Astro site with Node.js 26.13.1, runs the release quality gates, and validates and seals the artifact contract. Only `site:publish` on `release/live` then commits the sealed output to GitLab `gh-pages` (fast-forward, never forced, token passed through `GIT_ASKPASS`); `main` stops after validation. The GitLab push mirror (fast-forward only, `keep_divergent_refs=false`) carries `gh-pages` to GitHub. Promote `main` by merging it into `release/live` once the owner approves.
 
 Configure the GitHub repository's Pages settings once:
 

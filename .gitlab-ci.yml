@@ -21,8 +21,8 @@ stages:
   - deploy
 
 variables:
-  NODE_IMAGE: node:24.22.0-bookworm
-  PNPM_VERSION: 11.22.0
+  NODE_IMAGE: node:26.13.1-bookworm
+  PNPM_VERSION: 12.23.0
 
 .site-job:
   image: ${NODE_IMAGE}
@@ -45,7 +45,7 @@ site:gates:
   script:
     - |
       set -euo pipefail
-      test "$(node --version)" = "v24.22.0"
+      test "$(node --version)" = "v26.13.1"
       test -f package.json
       test -f pnpm-lock.yaml
       pnpm_prefix="$CI_PROJECT_DIR/.pnpm-bin"
@@ -150,7 +150,7 @@ site:publish:
 
 deploy-demo-pages:
   stage: deploy
-  image: node:24.22.0-bookworm-slim
+  image: node:26.13.1-bookworm-slim
   variables:
     CI: "true"
   script:
@@ -159,9 +159,9 @@ deploy-demo-pages:
       test -f package.json
       test -f pnpm-lock.yaml
       pnpm_prefix="$CI_PROJECT_DIR/.pnpm-bin"
-      npm install --global --prefix "$pnpm_prefix" pnpm@11.22.0
+      npm install --global --prefix "$pnpm_prefix" pnpm@12.23.0
       export PATH="$pnpm_prefix/bin:$PATH"
-      test "$(pnpm --version)" = "11.22.0"
+      test "$(pnpm --version)" = "12.23.0"
       pnpm install --frozen-lockfile --config.allowBuilds.esbuild=true
       pnpm run build
       pnpm run check
