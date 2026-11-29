@@ -15,13 +15,13 @@ Source of truth: [US-Council/usiva on GitLab](https://git.developerdojo.org/US-C
 | `demo` | Reviewed Astro source for internal preview | GitLab Pages only, with access control enabled by the project administrator |
 | `gh-pages` | Generated static artifact, written only by `site:publish` | GitLab `gh-pages` is mirrored to GitHub, the only public GitHub Pages source, published from `/(root)` |
 
-The GitLab pipeline runs `site:gates` on merge requests, `main` and `release/live` (Node.js 24.22.0, pnpm 11.22.0: build, `astro check`, tests, production audit, `pnpm audit --prod`, then `CNAME` and `.nojekyll` sealing and the `assets/` versus `_astro/` check). `site:publish` runs only on `release/live` and appends a fast-forward commit of the sealed `dist/` to GitLab `gh-pages` using the protected, masked `USIVA_GHPAGES_TOKEN` project variable (project access token `usiva-ghpages-publish`, AKV `omlab-secrets/usiva-ghpages-publish-token`, write_repository, expires 2027-10-18). `deploy-demo-pages` runs only for `demo`. Nothing publishes from GitHub Actions. Legacy HTML, PHP, assets, and mirror branches are not inputs to any deployment.
+The GitLab pipeline runs `site:gates` on merge requests, `main` and `release/live` (Node.js 26.13.1, pnpm 12.23.0: build, `astro check`, tests, production audit, `pnpm audit --prod`, then `CNAME` and `.nojekyll` sealing and the `assets/` versus `_astro/` check). `site:publish` runs only on `release/live` and appends a fast-forward commit of the sealed `dist/` to GitLab `gh-pages` using the protected, masked `USIVA_GHPAGES_TOKEN` project variable (project access token `usiva-ghpages-publish`, AKV `omlab-secrets/usiva-ghpages-publish-token`, write_repository, expires 2027-10-18). `deploy-demo-pages` runs only for `demo`. Nothing publishes from GitHub Actions. Legacy HTML, PHP, assets, and mirror branches are not inputs to any deployment.
 
 See the [deployment runbook](docs/deployment/README.md) for the exact artifact contract, rollback procedure, and DNS checklist.
 
 ## Astro development
 
-Use Node.js 24.22.0, pnpm 11.22.0, and the committed pnpm lockfile. From a clean checkout:
+Use Node.js 26.13.1, pnpm 12.23.0, and the committed pnpm lockfile. From a clean checkout:
 
 ```bash
 corepack pnpm --version
