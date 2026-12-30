@@ -22,7 +22,7 @@ stages:
 
 variables:
   NODE_IMAGE: node:26.13.1-bookworm
-  PNPM_VERSION: 12.23.0
+  PNPM_VERSION: 12.30.1
 
 .site-job:
   image: ${NODE_IMAGE}
@@ -159,9 +159,9 @@ deploy-demo-pages:
       test -f package.json
       test -f pnpm-lock.yaml
       pnpm_prefix="$CI_PROJECT_DIR/.pnpm-bin"
-      npm install --global --prefix "$pnpm_prefix" pnpm@12.23.0
+      npm install --global --prefix "$pnpm_prefix" pnpm@12.30.1
       export PATH="$pnpm_prefix/bin:$PATH"
-      test "$(pnpm --version)" = "12.23.0"
+      test "$(pnpm --version)" = "12.30.1"
       pnpm install --frozen-lockfile --config.allowBuilds.esbuild=true
       pnpm run build
       pnpm run check

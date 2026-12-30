@@ -6,7 +6,7 @@ USIVA is a static Astro 7 informational site for U.S. immigration and visa plann
 
 ## Build, test, ship
 
-- Node 26.13.1, pnpm 12.23.0. Install with `corepack pnpm install --frozen-lockfile --config.allowBuilds.esbuild=true`. Never run an unfrozen install; it rewrites the lockfile.
+- Node 26.13.1, pnpm 12.30.1. Install with `corepack pnpm install --frozen-lockfile --config.allowBuilds.esbuild=true`. Never run an unfrozen install; it rewrites the lockfile.
 - `corepack pnpm run check`, `corepack pnpm run build` (must yield `dist/index.html` and `dist/assets/`, never `dist/_astro/`), `pnpm test`, `pnpm run audit` (strict audit of `dist/`).
 - CI builds; never build locally. `.gitlab-ci.yml` is self-contained: no launch-sequence include, no Dockerfile.
 - Pipeline: `site:gates` (verify) on merge requests, `main` and `release/live`. `site:publish` (publish) runs only on a `release/live` push and commits the sealed `dist/` to GitLab `gh-pages`. `deploy-demo-pages` runs only on `demo`.
