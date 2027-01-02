@@ -153,8 +153,6 @@ h1, h2 {{ font-family: {DISPLAY}; margin: 0; }}
 .cover h1 .lead {{ display: block; font-size: 30pt; letter-spacing: .06em;
   color: {GOLD}; margin-bottom: .16in; }}
 .cover .tag {{ margin: .4in 0 0; font-size: 18.5pt; line-height: 1.4; font-style: italic; color: #fff; }}
-.cover::before {{ content: ""; position: absolute; right: -.1in; top: 0; width: 2.3in; height: 3.1in;
-  background: repeating-linear-gradient(90deg, {NAVY_SOFT} 0 .05in, transparent .05in .42in); opacity: .55; }}
 
 .band {{ background: {NAVY}; height: .72in; display: flex; align-items: center; padding: 0 .55in;
   border-bottom: .06in solid {RED}; flex: none; }}
@@ -168,7 +166,7 @@ h1, h2 {{ font-family: {DISPLAY}; margin: 0; }}
   padding-bottom: .11in; margin-bottom: .17in; border-bottom: .045in solid {GOLD}; }}
 .sec p {{ margin: 0; font-size: 16pt; line-height: 1.5; }}
 .sec ul {{ margin: 0; padding: 0; list-style: none; }}
-.sec li {{ position: relative; padding-left: .34in; font-size: 15.5pt; line-height: 1.4; }}
+.sec li {{ position: relative; padding-left: .32in; font-size: 15.2pt; line-height: 1.4; }}
 .sec li + li {{ margin-top: .17in; }}
 .sec li::before {{ content: ""; position: absolute; left: 0; top: .09in; width: .13in; height: .13in;
   background: {RED}; }}
@@ -181,7 +179,7 @@ h1, h2 {{ font-family: {DISPLAY}; margin: 0; }}
 
 .close .body {{ padding: .6in .55in 1.1in; }}
 .close .band {{ border-bottom-color: {GOLD}; }}
-.close .sec h2 {{ color: {GOLD}; border-bottom-color: {RED}; font-size: 40pt; margin-bottom: .3in; }}
+.close .sec h2 {{ color: {GOLD}; border-bottom-color: {GOLD}; font-size: 40pt; margin-bottom: .3in; }}
 .close .sec p {{ font-size: 25pt; line-height: 1.38; color: #fff; }}
 
 @media screen {{
